@@ -1,0 +1,491 @@
+{
+  "aapl_vertical_long": {
+    "terminal_state": "completed",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "The move is dominated by the option\u2019s positive delta reacting to the stock\u2019s drift lower, with a smaller assist from time decay and a minor offset from gamma. The run is a clean model revaluation under the FDM engine, and the tiny residual is consistent with ordinary Taylor truncation rather than a separate event-driven effect.",
+      "confidence_level": "medium",
+      "confidence_rationale": "Confidence is medium because the attribution coverage is high, the observation is reliable, and the residual is low, but the headline set is empty so there is no external catalyst layer to confirm a market narrative. The American premium is negligible, so exercise and dividend effects do not complicate the read.",
+      "evidence": [],
+      "takeaways": [
+        "Watch whether a larger spot swing would make the Taylor approximation less precise, since higher-order effects can matter more after bigger moves.",
+        "No relevant headlines were retrieved, so there is no borrow, squeeze, or implied-volatility catalyst to verify in this tape."
+      ],
+      "american_commentary": "The dividend does not cover the remaining time value, so immediate exercise is not economically favored and the American premium is negligible.",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The move is dominated by the option\u2019s positive delta reacting to the stock\u2019s drift lower, with a smaller assist from time decay and a minor offset from gamma. The run is a clean model revaluation under the FDM engine, and the tiny residual is consistent with ordinary Taylor truncation rather than a separate event-driven effect.",
+          "confidence_level": "medium",
+          "confidence_rationale": "Confidence is medium because the attribution coverage is high, the observation is reliable, and the residual is low, but the headline set is empty so there is no external catalyst layer to confirm a market narrative. The American premium is negligible, so exercise and dividend effects do not complicate the read.",
+          "evidence": [],
+          "takeaways": [
+            "Watch whether a larger spot swing would make the Taylor approximation less precise, since higher-order effects can matter more after bigger moves.",
+            "No relevant headlines were retrieved, so there is no borrow, squeeze, or implied-volatility catalyst to verify in this tape."
+          ],
+          "american_commentary": "The dividend does not cover the remaining time value, so immediate exercise is not economically favored and the American premium is negligible.",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PASS",
+          "missing_evidence": [],
+          "policy_flags": [],
+          "rationale": "Layer A matches: the candidate identifies delta/spot move as the dominant driver, consistent with the stated code driver. Layer B is not required here because no headline mechanisms are present. The residual is described in model/math terms (Taylor truncation / higher-order effects) and is not blamed on an external event. The run is clean and there are no prohibited advisory phrases or quiet-day catalyst claims.",
+          "llm_verdict": null,
+          "llm_policy_flags": []
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PASS",
+        "missing_evidence": [],
+        "policy_flags": [],
+        "rationale": "Layer A matches: the candidate identifies delta/spot move as the dominant driver, consistent with the stated code driver. Layer B is not required here because no headline mechanisms are present. The residual is described in model/math terms (Taylor truncation / higher-order effects) and is not blamed on an external event. The run is clean and there are no prohibited advisory phrases or quiet-day catalyst claims.",
+        "llm_verdict": null,
+        "llm_policy_flags": []
+      }
+    ]
+  },
+  "aapl_vertical_short": {
+    "terminal_state": "PARTIAL",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "Reflect (PARTIAL): The option\u2019s model revaluation was driven mainly by the stock\u2019s downward move against a call that still carries meaningful directional exposure. Smaller second-order effects from gamma and theta were present in the Greek decomposition, while the tiny residual suggests the Taylor view was broadly sufficient here. There is no named headline catalyst in the blotter, so this is a clean spot-led attribution rather than a news-driven gap story. Caveats: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV noise band",
+      "confidence_level": "low",
+      "confidence_rationale": "Confidence is tempered by the observation lock and the fact that the market feed is flagged as unreliable, so the diagnostic should stay coarse. That said, the dominant driver is clear from the blotter, the residual is small, and the American premium is negligible, so there is little sign of an exercise or dividend distortion.",
+      "evidence": [],
+      "takeaways": [
+        "**Verifier reflect**: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV nois",
+        "Watch whether a full-surface reprice would materially alter the spot-led attribution, since the Taylor view is only a reference decomposition.",
+        "No named catalyst was retrieved, so do not infer borrow stress, squeeze dynamics, or IV-crush mechanics from the tape."
+      ],
+      "american_commentary": "",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The option\u2019s model revaluation was driven mainly by the stock\u2019s downward move against a call that still carries meaningful directional exposure. Smaller second-order effects from gamma and theta were present in the Greek decomposition, while the tiny residual suggests the Taylor view was broadly sufficient here. There is no named headline catalyst in the blotter, so this is a clean spot-led attribution rather than a news-driven gap story.",
+          "confidence_level": "medium",
+          "confidence_rationale": "Confidence is tempered by the observation lock and the fact that the market feed is flagged as unreliable, so the diagnostic should stay coarse. That said, the dominant driver is clear from the blotter, the residual is small, and the American premium is negligible, so there is little sign of an exercise or dividend distortion.",
+          "evidence": [],
+          "takeaways": [
+            "Watch whether a full-surface reprice would materially alter the spot-led attribution, since the Taylor view is only a reference decomposition.",
+            "No named catalyst was retrieved, so do not infer borrow stress, squeeze dynamics, or IV-crush mechanics from the tape."
+          ],
+          "american_commentary": "",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PARTIAL",
+          "missing_evidence": [
+            "Observation lock \u2014 quote tier or IV noise band"
+          ],
+          "policy_flags": [
+            "observation_soft_lock"
+          ],
+          "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PARTIAL",
+        "missing_evidence": [
+          "Observation lock \u2014 quote tier or IV noise band"
+        ],
+        "policy_flags": [
+          "observation_soft_lock"
+        ],
+        "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+      }
+    ]
+  },
+  "jpm_straddle_call": {
+    "terminal_state": "PARTIAL",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "Reflect (PARTIAL): The position\u2019s move is primarily explained by the stock\u2019s upside drift, with gamma adding some convexity and theta working against the gain. The remaining gap is consistent with higher-order model effects and quote noise rather than a separate news catalyst, since observation was locked and no relevant headlines were retrieved. Caveats: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV noise band",
+      "confidence_level": "low",
+      "confidence_rationale": "The dominant factor is clear from the Taylor breakdown, but observation was not reliable and the residual sits in a non-trivial band. Vega is explicitly suppressed in the narrative, and there is no headline set to validate or challenge a Layer B catalyst story.",
+      "evidence": [],
+      "takeaways": [
+        "**Verifier reflect**: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV nois",
+        "Layer A: confirm whether the residual is just truncation / path effects from the full revaluation versus the Taylor approximation.",
+        "Layer B: no named catalyst was retrieved, so do not infer borrow, squeeze, or IV-crush mechanics from this tape."
+      ],
+      "american_commentary": "",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The position\u2019s move is primarily explained by the stock\u2019s upside drift, with gamma adding some convexity and theta working against the gain. The remaining gap is consistent with higher-order model effects and quote noise rather than a separate news catalyst, since observation was locked and no relevant headlines were retrieved.",
+          "confidence_level": "medium",
+          "confidence_rationale": "The dominant factor is clear from the Taylor breakdown, but observation was not reliable and the residual sits in a non-trivial band. Vega is explicitly suppressed in the narrative, and there is no headline set to validate or challenge a Layer B catalyst story.",
+          "evidence": [],
+          "takeaways": [
+            "Layer A: confirm whether the residual is just truncation / path effects from the full revaluation versus the Taylor approximation.",
+            "Layer B: no named catalyst was retrieved, so do not infer borrow, squeeze, or IV-crush mechanics from this tape."
+          ],
+          "american_commentary": "",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PARTIAL",
+          "missing_evidence": [
+            "Observation lock \u2014 quote tier or IV noise band"
+          ],
+          "policy_flags": [
+            "observation_soft_lock"
+          ],
+          "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PARTIAL",
+        "missing_evidence": [
+          "Observation lock \u2014 quote tier or IV noise band"
+        ],
+        "policy_flags": [
+          "observation_soft_lock"
+        ],
+        "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+      }
+    ]
+  },
+  "jpm_straddle_put": {
+    "terminal_state": "PARTIAL",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "Reflect (PARTIAL): The position was primarily driven by the put\u2019s negative delta responding to the higher stock price, which outweighed the smaller gamma and theta effects. The higher implied volatility helped offset part of that move in the model, but the tape has no named catalyst and observation is locked, so the run should be read as a model revaluation rather than a news-led story. Caveats: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV noise band",
+      "confidence_level": "low",
+      "confidence_rationale": "The attribution is dominated by the modeled delta leg and the residual is not large enough to overturn that read, but observation is not reliable and the Vega narrative is suppressed by the code. With no retrieved headlines and no catalyst challenge, there is no independent Layer B mechanism to add.",
+      "evidence": [],
+      "takeaways": [
+        "**Verifier reflect**: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV nois",
+        "Check whether the higher-order reprice from the spot move remains the main source of any remaining model-vs-mark gap as the option moves farther from the previous close.",
+        "Because the feed is incomplete and no relevant headlines were retrieved, do not force an implied-volatility or borrow narrative without fresh market evidence."
+      ],
+      "american_commentary": "The American premium is small, so early exercise is not the central feature here; the dividend does not cover the remaining time value in a way that would make assignment the main driver.",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The position was primarily driven by the put\u2019s negative delta responding to the higher stock price, which outweighed the smaller gamma and theta effects. The higher implied volatility helped offset part of that move in the model, but the tape has no named catalyst and observation is locked, so the run should be read as a model revaluation rather than a news-led story.",
+          "confidence_level": "medium",
+          "confidence_rationale": "The attribution is dominated by the modeled delta leg and the residual is not large enough to overturn that read, but observation is not reliable and the Vega narrative is suppressed by the code. With no retrieved headlines and no catalyst challenge, there is no independent Layer B mechanism to add.",
+          "evidence": [],
+          "takeaways": [
+            "Check whether the higher-order reprice from the spot move remains the main source of any remaining model-vs-mark gap as the option moves farther from the previous close.",
+            "Because the feed is incomplete and no relevant headlines were retrieved, do not force an implied-volatility or borrow narrative without fresh market evidence."
+          ],
+          "american_commentary": "The American premium is small, so early exercise is not the central feature here; the dividend does not cover the remaining time value in a way that would make assignment the main driver.",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PARTIAL",
+          "missing_evidence": [
+            "Observation lock \u2014 quote tier or IV noise band"
+          ],
+          "policy_flags": [
+            "observation_soft_lock"
+          ],
+          "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PARTIAL",
+        "missing_evidence": [
+          "Observation lock \u2014 quote tier or IV noise band"
+        ],
+        "policy_flags": [
+          "observation_soft_lock"
+        ],
+        "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+      }
+    ]
+  },
+  "spy_reversal_put": {
+    "terminal_state": "completed",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Vega contraction",
+      "verdict": "The move is dominated by the modeled vol reprice: lower implied volatility lifted the put\u2019s value more than the spot rise and time decay worked against it. The residual is consistent with Taylor truncation and path effects around the revaluation, while the tape also fits an implied-volatility / IV crush backdrop rather than a stock-specific event. The supplied headlines are generic options-tool content, so they support the IV crush framing only as background and do not indicate a separate issuer catalyst.",
+      "confidence_level": "medium",
+      "confidence_rationale": "The attribution coverage is strong and the dominant Greek share is clear, but the residual is material enough to leave some path dependence in the full revaluation. News context is weak and generic, so the IV crush reading is supported by the blotter and digest rather than by a SPY-specific catalyst.",
+      "evidence": [
+        {
+          "headline": "SPY Options Analysis \u2014 VRP -9.1pp | VolRadar",
+          "source": "VolRadar",
+          "relevance": "Generic options analytics context is consistent with a vol-led tape and supports the IV crush framing, but it is not an issuer event."
+        },
+        {
+          "headline": "Options Profit, Greeks & IV Crush Calculator | Tradestie",
+          "source": "Tradestie",
+          "relevance": "This is educational tool content, not a market-moving SPY headline, so it only reinforces the implied-volatility / IV crush vocabulary around the modeled vol move."
+        },
+        {
+          "headline": "AI Options Trading: What AI Can and Can't Do | ApexVol",
+          "source": "ApexVol",
+          "relevance": "Educational background only; it does not explain the price change and should not be treated as a catalyst."
+        }
+      ],
+      "takeaways": [
+        "Watch for truncation and full-surface repricing effects around the model, since the residual is not negligible relative to the attribution.",
+        "Keep the implied-volatility / IV crush framing in view, but do not look for a separate SPY event or squeeze mechanism in the supplied headlines."
+      ],
+      "american_commentary": "Dividend coverage is sufficient, so this is not an early-exercise case; the dividend does not exceed remaining time value.",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Vega contraction",
+          "verdict": "The move is dominated by the modeled vol reprice: lower implied volatility lifted the put\u2019s value more than the spot rise and time decay worked against it. The residual is consistent with Taylor truncation and path effects around the revaluation, while the tape also fits an implied-volatility / IV crush backdrop rather than a stock-specific event. The supplied headlines are generic options-tool content, so they support the IV crush framing only as background and do not indicate a separate issuer catalyst.",
+          "confidence_level": "medium",
+          "confidence_rationale": "The attribution coverage is strong and the dominant Greek share is clear, but the residual is material enough to leave some path dependence in the full revaluation. News context is weak and generic, so the IV crush reading is supported by the blotter and digest rather than by a SPY-specific catalyst.",
+          "evidence": [
+            {
+              "headline": "SPY Options Analysis \u2014 VRP -9.1pp | VolRadar",
+              "source": "VolRadar",
+              "relevance": "Generic options analytics context is consistent with a vol-led tape and supports the IV crush framing, but it is not an issuer event."
+            },
+            {
+              "headline": "Options Profit, Greeks & IV Crush Calculator | Tradestie",
+              "source": "Tradestie",
+              "relevance": "This is educational tool content, not a market-moving SPY headline, so it only reinforces the implied-volatility / IV crush vocabulary around the modeled vol move."
+            },
+            {
+              "headline": "AI Options Trading: What AI Can and Can't Do | ApexVol",
+              "source": "ApexVol",
+              "relevance": "Educational background only; it does not explain the price change and should not be treated as a catalyst."
+            }
+          ],
+          "takeaways": [
+            "Watch for truncation and full-surface repricing effects around the model, since the residual is not negligible relative to the attribution.",
+            "Keep the implied-volatility / IV crush framing in view, but do not look for a separate SPY event or squeeze mechanism in the supplied headlines."
+          ],
+          "american_commentary": "Dividend coverage is sufficient, so this is not an early-exercise case; the dividend does not exceed remaining time value.",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PASS",
+          "missing_evidence": [],
+          "policy_flags": [],
+          "rationale": "Layer A matches the stated dominant driver: Vega contraction is the modeled factor, and the narrative attributes the move primarily to lower implied volatility / vol reprice, which is consistent. Layer B is not required here because the supplied headlines contain no catalyst mechanisms and the independent critic did not require one. The residual is described in model/math terms (Taylor truncation, path effects) rather than being blamed on an external event, so there is no method_residual_blamed issue. No prohibited trade-advice phrases appear, and there is no quiet-day confabulation because the report is not a no_escalation run with fabricated catalyst claims.",
+          "llm_verdict": null,
+          "llm_policy_flags": []
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PASS",
+        "missing_evidence": [],
+        "policy_flags": [],
+        "rationale": "Layer A matches the stated dominant driver: Vega contraction is the modeled factor, and the narrative attributes the move primarily to lower implied volatility / vol reprice, which is consistent. Layer B is not required here because the supplied headlines contain no catalyst mechanisms and the independent critic did not require one. The residual is described in model/math terms (Taylor truncation, path effects) rather than being blamed on an external event, so there is no method_residual_blamed issue. No prohibited trade-advice phrases appear, and there is no quiet-day confabulation because the report is not a no_escalation run with fabricated catalyst claims.",
+        "llm_verdict": null,
+        "llm_policy_flags": []
+      }
+    ]
+  },
+  "spy_reversal_call": {
+    "terminal_state": "completed",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "The move is primarily explained by the underlying rally flowing through the option\u2019s positive delta, with gamma adding a smaller convexity boost. The implied-vol decline and time decay offset part of that gain, but the Taylor blend still leaves delta as the clear modeled driver. There are no relevant headlines in the digest, so there is no separate catalyst layer to add beyond the stock move itself; the residual is small and consistent with normal higher-order effects.",
+      "confidence_level": "medium",
+      "confidence_rationale": "Confidence is medium because the blotter is internally consistent and observation is reliable, but the view is still a Greek-based one with a small residual and no news tape to independently challenge the attribution. The American premium is not material, so early exercise is not a separate explanation.",
+      "evidence": [],
+      "takeaways": [
+        "Higher-order effects remain possible around the spot jump, but the residual is small relative to the modeled move.",
+        "No headline-linked Layer B mechanism is present; keep watching for any later borrow, squeeze, or implied volatility tape only if it actually appears in the feed."
+      ],
+      "american_commentary": "",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The move is primarily explained by the underlying rally flowing through the option\u2019s positive delta, with gamma adding a smaller convexity boost. The implied-vol decline and time decay offset part of that gain, but the Taylor blend still leaves delta as the clear modeled driver. There are no relevant headlines in the digest, so there is no separate catalyst layer to add beyond the stock move itself; the residual is small and consistent with normal higher-order effects.",
+          "confidence_level": "medium",
+          "confidence_rationale": "Confidence is medium because the blotter is internally consistent and observation is reliable, but the view is still a Greek-based one with a small residual and no news tape to independently challenge the attribution. The American premium is not material, so early exercise is not a separate explanation.",
+          "evidence": [],
+          "takeaways": [
+            "Higher-order effects remain possible around the spot jump, but the residual is small relative to the modeled move.",
+            "No headline-linked Layer B mechanism is present; keep watching for any later borrow, squeeze, or implied volatility tape only if it actually appears in the feed."
+          ],
+          "american_commentary": "",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PASS",
+          "missing_evidence": [],
+          "policy_flags": [],
+          "rationale": "The candidate is consistent with the supplied facts: the dominant modeled driver is delta/spot move, the observation is reliable, and no headlines or Layer B catalysts are present. The mention of gamma, IV decline, time decay, and small residual as higher-order/model effects is allowed and does not attribute the method residual to an external event. No prohibited trade-advice language appears.",
+          "llm_verdict": null,
+          "llm_policy_flags": []
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PASS",
+        "missing_evidence": [],
+        "policy_flags": [],
+        "rationale": "The candidate is consistent with the supplied facts: the dominant modeled driver is delta/spot move, the observation is reliable, and no headlines or Layer B catalysts are present. The mention of gamma, IV decline, time decay, and small residual as higher-order/model effects is allowed and does not attribute the method residual to an external event. No prohibited trade-advice language appears.",
+        "llm_verdict": null,
+        "llm_policy_flags": []
+      }
+    ]
+  },
+  "vz_div_call": {
+    "terminal_state": "PARTIAL",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "Reflect (PARTIAL): The position\u2019s model change is dominated by the stock move, with the call losing value as spot slipped and the option remained deep enough in-the-money for delta to lead the tape. Gamma and theta were secondary drags, while the higher IV helped cushion part of the move; the small residual is consistent with normal truncation rather than a separate story. Early exercise is relevant here because the dividend support is meaningful versus remaining time value, so the American premium is part of the valuation backdrop. Caveats: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV noise band",
+      "confidence_level": "low",
+      "confidence_rationale": "Confidence is medium because the attribution is clear but the observation is not fully reliable, and the setup has an American early-exercise dimension that can shift the model versus a simpler European view. No relevant headlines were retrieved, so there is no independent catalyst layer to reinforce or challenge the factor story.",
+      "evidence": [],
+      "takeaways": [
+        "**Verifier reflect**: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV nois",
+        "Watch for continued model slippage if the spot move becomes larger, since Taylor truncation and boundary shifts can matter more for a deep in-the-money American call.",
+        "Verify ex-div and assignment sensitivity; the dividend coverage makes early exercise economically relevant even though no news catalyst was identified."
+      ],
+      "american_commentary": "The dividend does not fully cover the remaining time value, but the American early-exercise premium is material enough to matter in the model and should stay on the desk\u2019s radar.",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The position\u2019s model change is dominated by the stock move, with the call losing value as spot slipped and the option remained deep enough in-the-money for delta to lead the tape. Gamma and theta were secondary drags, while the higher IV helped cushion part of the move; the small residual is consistent with normal truncation rather than a separate story. Early exercise is relevant here because the dividend support is meaningful versus remaining time value, so the American premium is part of the valuation backdrop.",
+          "confidence_level": "medium",
+          "confidence_rationale": "Confidence is medium because the attribution is clear but the observation is not fully reliable, and the setup has an American early-exercise dimension that can shift the model versus a simpler European view. No relevant headlines were retrieved, so there is no independent catalyst layer to reinforce or challenge the factor story.",
+          "evidence": [],
+          "takeaways": [
+            "Watch for continued model slippage if the spot move becomes larger, since Taylor truncation and boundary shifts can matter more for a deep in-the-money American call.",
+            "Verify ex-div and assignment sensitivity; the dividend coverage makes early exercise economically relevant even though no news catalyst was identified."
+          ],
+          "american_commentary": "The dividend does not fully cover the remaining time value, but the American early-exercise premium is material enough to matter in the model and should stay on the desk\u2019s radar.",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PARTIAL",
+          "missing_evidence": [
+            "Observation lock \u2014 quote tier or IV noise band"
+          ],
+          "policy_flags": [
+            "observation_soft_lock"
+          ],
+          "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PARTIAL",
+        "missing_evidence": [
+          "Observation lock \u2014 quote tier or IV noise band"
+        ],
+        "policy_flags": [
+          "observation_soft_lock"
+        ],
+        "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+      }
+    ]
+  },
+  "plug_deep_otm": {
+    "terminal_state": "PARTIAL",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "Reflect (PARTIAL): The run is dominated by the modeled delta response to the stock\u2019s upward move, with gamma adding a smaller convexity boost. The full revaluation is essentially flat after offsetting time decay and a modest vol drag, so the tape reads as a spot-led repricing rather than a new option-specific event. Caveats: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV noise band",
+      "confidence_level": "low",
+      "confidence_rationale": "Confidence is limited because observation quality is flagged unreliable, the residual band is high, and the surface diagnostics note an American FD surface failure. News support is absent, and the Vega narrative is suppressed, so the attribution should be treated as a coarse model-based read rather than a tight causal story.",
+      "evidence": [],
+      "takeaways": [
+        "**Verifier reflect**: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV nois",
+        "Higher-order truncation and the full-surface reprice can still distort the reference decomposition when spot moves and residuals are elevated.",
+        "No relevant headline mechanism was retrieved, so there is no corroborated catalyst layer to verify beyond the stock move itself."
+      ],
+      "american_commentary": "",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The run is dominated by the modeled delta response to the stock\u2019s upward move, with gamma adding a smaller convexity boost. The full revaluation is essentially flat after offsetting time decay and a modest vol drag, so the tape reads as a spot-led repricing rather than a new option-specific event.",
+          "confidence_level": "low",
+          "confidence_rationale": "Confidence is limited because observation quality is flagged unreliable, the residual band is high, and the surface diagnostics note an American FD surface failure. News support is absent, and the Vega narrative is suppressed, so the attribution should be treated as a coarse model-based read rather than a tight causal story.",
+          "evidence": [],
+          "takeaways": [
+            "Higher-order truncation and the full-surface reprice can still distort the reference decomposition when spot moves and residuals are elevated.",
+            "No relevant headline mechanism was retrieved, so there is no corroborated catalyst layer to verify beyond the stock move itself."
+          ],
+          "american_commentary": "",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PARTIAL",
+          "missing_evidence": [
+            "Observation lock \u2014 quote tier or IV noise band"
+          ],
+          "policy_flags": [
+            "observation_soft_lock"
+          ],
+          "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PARTIAL",
+        "missing_evidence": [
+          "Observation lock \u2014 quote tier or IV noise band"
+        ],
+        "policy_flags": [
+          "observation_soft_lock"
+        ],
+        "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+      }
+    ]
+  }
+}
