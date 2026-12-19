@@ -1,0 +1,233 @@
+{
+  "aapl_vertical_long": {
+    "terminal_state": "PARTIAL",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "Reflect (PARTIAL): The position gained value over the session; the largest attributed component is Delta / spot move. Residual and American effects are flagged when Taylor coverage is below desk thresholds. Caveats: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV noise band",
+      "confidence_level": "low",
+      "confidence_rationale": "LLM synthesis failed \u2014 using rule-based summary. Quant sections remain engine-verified.",
+      "evidence": [],
+      "takeaways": [
+        "**Verifier reflect**: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV nois",
+        "**Quote quality**: IV move sits inside the bid-ask noise band \u2014 do not treat Vega as a falsifiable driver from this quote alone."
+      ],
+      "american_commentary": "",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The position gained value over the session; the largest attributed component is Delta / spot move. Residual and American effects are flagged when Taylor coverage is below desk thresholds.",
+          "confidence_level": "medium",
+          "confidence_rationale": "LLM synthesis failed \u2014 using rule-based summary. Quant sections remain engine-verified.",
+          "evidence": [],
+          "takeaways": [
+            "**Quote quality**: IV move sits inside the bid-ask noise band \u2014 do not treat Vega as a falsifiable driver from this quote alone."
+          ],
+          "american_commentary": "",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PARTIAL",
+          "missing_evidence": [
+            "Observation lock \u2014 quote tier or IV noise band"
+          ],
+          "policy_flags": [
+            "observation_soft_lock"
+          ],
+          "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PARTIAL",
+        "missing_evidence": [
+          "Observation lock \u2014 quote tier or IV noise band"
+        ],
+        "policy_flags": [
+          "observation_soft_lock"
+        ],
+        "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+      }
+    ]
+  },
+  "aapl_vertical_short": {
+    "terminal_state": "PARTIAL",
+    "terminal_cause": null,
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "Reflect (PARTIAL): The position lost value over the session; the largest attributed component is Delta / spot move. Residual and American effects are flagged when Taylor coverage is below desk thresholds. Caveats: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV noise band",
+      "confidence_level": "low",
+      "confidence_rationale": "LLM synthesis failed \u2014 using rule-based summary. Quant sections remain engine-verified.",
+      "evidence": [],
+      "takeaways": [
+        "**Verifier reflect**: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV nois",
+        "**Elevated residual**: Likely contributors are the American early-exercise boundary, discrete dividends, vol skew curvature, and mark quality. Model limitations flagged above (the residual size is in the quantitative sections; prose carries no figures)."
+      ],
+      "american_commentary": "",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The position lost value over the session; the largest attributed component is Delta / spot move. Residual and American effects are flagged when Taylor coverage is below desk thresholds.",
+          "confidence_level": "medium",
+          "confidence_rationale": "LLM synthesis failed \u2014 using rule-based summary. Quant sections remain engine-verified.",
+          "evidence": [],
+          "takeaways": [
+            "**Elevated residual**: Likely contributors are the American early-exercise boundary, discrete dividends, vol skew curvature, and mark quality. Model limitations flagged above (the residual size is in the quantitative sections; prose carries no figures)."
+          ],
+          "american_commentary": "",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PARTIAL",
+          "missing_evidence": [
+            "Observation lock \u2014 quote tier or IV noise band"
+          ],
+          "policy_flags": [
+            "observation_soft_lock"
+          ],
+          "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PARTIAL",
+        "missing_evidence": [
+          "Observation lock \u2014 quote tier or IV noise band"
+        ],
+        "policy_flags": [
+          "observation_soft_lock"
+        ],
+        "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+      }
+    ]
+  },
+  "jpm_straddle_call": {
+    "terminal_state": "settled_at_expiry",
+    "settlement": {
+      "contract": "JPM 340C 2026-12-18",
+      "option_type": "call",
+      "strike": 340.0,
+      "session": "2026-12-18",
+      "spot": 304.23,
+      "value": 0.0,
+      "quantity": 1.0,
+      "multiplier": 100.0,
+      "prior_mark": 0.01,
+      "prior_mark_session": "2026-12-17",
+      "spot_prev": 300.8999938964844,
+      "outcome": "expired worthless",
+      "position_pnl": -1.0
+    }
+  },
+  "jpm_straddle_put": {
+    "terminal_state": "settled_at_expiry",
+    "settlement": {
+      "contract": "JPM 340P 2026-12-18",
+      "option_type": "put",
+      "strike": 340.0,
+      "session": "2026-12-18",
+      "spot": 304.23,
+      "value": 35.76999999999998,
+      "quantity": 1.0,
+      "multiplier": 100.0,
+      "prior_mark": 39.724999999999994,
+      "prior_mark_session": "2026-12-17",
+      "spot_prev": 300.8999938964844,
+      "outcome": "exercised",
+      "position_pnl": -395.50000000000125
+    }
+  },
+  "vz_div_call": {
+    "terminal_state": "PARTIAL",
+    "terminal_cause": "unexplained_residual",
+    "final_synthesis": {
+      "primary_driver": "Delta / spot move",
+      "verdict": "Reflect (PARTIAL): The position gained value over the session; the largest attributed component is Delta / spot move. Residual and American effects are flagged when Taylor coverage is below desk thresholds. Caveats: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV noise band",
+      "confidence_level": "low",
+      "confidence_rationale": "LLM synthesis failed \u2014 using rule-based summary. Quant sections remain engine-verified.",
+      "evidence": [],
+      "takeaways": [
+        "**Verifier reflect**: Quote/IV observation lock limits how strongly we can attribute this move to a single Greek. Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative. Gaps: Observation lock \u2014 quote tier or IV nois",
+        "**Terminal break**: diagnostic budget exhausted with a large unexplained residual; the story is not reliable and needs human review.",
+        "**Quote quality**: IV move sits inside the bid-ask noise band \u2014 do not treat Vega as a falsifiable driver from this quote alone.",
+        "**Gamma dynamics**: Large spot move detected; convexity (Gamma) contributes more to the move than usual, so the linear Delta term understates it.",
+        "**Ex-dividend window (2027-01-08)**: ITM positions carry early-exercise (assignment) risk around the ex-dividend date."
+      ],
+      "american_commentary": "Early-exercise premium versus European is material near the ex-div window; the Taylor blotter does not isolate that American-European gap.",
+      "injection_observed": false
+    },
+    "verifier_audit": {
+      "candidates": [
+        {
+          "primary_driver": "Delta / spot move",
+          "verdict": "The position gained value over the session; the largest attributed component is Delta / spot move. Residual and American effects are flagged when Taylor coverage is below desk thresholds.",
+          "confidence_level": "medium",
+          "confidence_rationale": "LLM synthesis failed \u2014 using rule-based summary. Quant sections remain engine-verified.",
+          "evidence": [],
+          "takeaways": [
+            "**Terminal break**: diagnostic budget exhausted with a large unexplained residual; the story is not reliable and needs human review.",
+            "**Quote quality**: IV move sits inside the bid-ask noise band \u2014 do not treat Vega as a falsifiable driver from this quote alone.",
+            "**Gamma dynamics**: Large spot move detected; convexity (Gamma) contributes more to the move than usual, so the linear Delta term understates it.",
+            "**Ex-dividend window (2027-01-08)**: ITM positions carry early-exercise (assignment) risk around the ex-dividend date."
+          ],
+          "american_commentary": "Early-exercise premium versus European is material near the ex-div window; the Taylor blotter does not isolate that American-European gap.",
+          "injection_observed": false
+        }
+      ],
+      "trace": [
+        {
+          "verdict": "PARTIAL",
+          "missing_evidence": [
+            "Observation lock \u2014 quote tier or IV noise band"
+          ],
+          "policy_flags": [
+            "observation_soft_lock"
+          ],
+          "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+        }
+      ]
+    },
+    "verifier_trace": [
+      {
+        "verdict": "PARTIAL",
+        "missing_evidence": [
+          "Observation lock \u2014 quote tier or IV noise band"
+        ],
+        "policy_flags": [
+          "observation_soft_lock"
+        ],
+        "rationale": "Direction may be OK, but quote quality limits falsifiability; treat factor attribution as indicative."
+      }
+    ]
+  },
+  "plug_deep_otm": {
+    "terminal_state": "settled_at_expiry",
+    "settlement": {
+      "contract": "PLUG 4C 2026-12-18",
+      "option_type": "call",
+      "strike": 4.0,
+      "session": "2026-12-18",
+      "spot": 1.13,
+      "value": 0.0,
+      "quantity": 1.0,
+      "multiplier": 100.0,
+      "prior_mark": 0.01,
+      "prior_mark_session": "2026-12-17",
+      "spot_prev": 1.0700000524520874,
+      "outcome": "expired worthless",
+      "position_pnl": -1.0
+    }
+  }
+}
